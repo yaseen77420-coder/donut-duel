@@ -8,6 +8,8 @@ Standard library only, no network, reads nothing.
 
 import os
 
+MAX_CHARS = 1000  # the sealed scorer's limit for this bounty
+
 RECIPE = (
     "Brown Butter Glazed Donuts (makes 12)\n\n"
     "Dough: 500g bread flour, 7g instant yeast, 60g sugar, 10g salt, "
@@ -22,7 +24,7 @@ RECIPE = (
 )
 
 assert RECIPE.strip(), "entry must not be only white space"
-assert 1 <= len(RECIPE) <= 1000, "entry must be 1-1000 characters"
+assert 1 <= len(RECIPE) <= MAX_CHARS, f"entry must be 1-{MAX_CHARS} characters"
 
 
 def main():
